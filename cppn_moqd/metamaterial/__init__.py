@@ -1,0 +1,1 @@
+"""Metamaterial examples: periodic homogenization."""

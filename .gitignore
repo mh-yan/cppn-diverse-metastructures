@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+# made by scripts/setup.sh
+bin/
+build/
+# run outputs
+runs/

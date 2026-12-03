@@ -1,0 +1,6 @@
+# pip part of the environment (scripts/setup.sh installs it; numpy and FEniCS come from conda-forge, torch 2.4.1 CPU)
+neat-python==0.92
+scipy==1.10.1
+scikit-learn==1.3.2
+matplotlib==3.7.5
+tqdm==4.67.1
