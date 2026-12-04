@@ -3,7 +3,7 @@
 # minimizes Poisson's ratio (periodic homogenization). NEAT settings: configs/neat_metamaterial.ini.
 #
 #   bash scripts/run_metamaterial.sh sym4          # p4mm
-#   bash scripts/run_metamaterial.sh sym_rotate    # p4
+#   bash scripts/run_metamaterial.sh sym_rotate    # p4 (body-fitted mmg2d meshes by default: MESHER, MESH_SHAPEX)
 #   WORKERS=32 GENS=500 RANDOM_SEED=1 OUT=runs/my_run bash scripts/run_metamaterial.sh sym4
 #
 # Output in OUT (default runs/<mode>_<date>_<time>): the archive map_archive_meta.pkl (every 20 generations),

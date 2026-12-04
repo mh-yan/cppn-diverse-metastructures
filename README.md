@@ -54,6 +54,9 @@ cut at η = 0.5 into material and void. (c) The field can be sampled at any dens
 | Metamaterial, symmetry p4 | Same as above | `bash scripts/run_metamaterial.sh sym_rotate` |
 | Thermoelastic structure | Minimize structural and thermal compliance at volume fraction 0.3 | `bash scripts/run_thermo.sh` |
 
+The p4 cell has no mirror lines, so p4 is analysed on body-fitted meshes (mmg2d, 69 × 69 sampling); p4mm uses the
+structured template mesh.
+
 <p align="center">
   <img src="assets/thermoelastic_gallery.png" width="80%" alt="Designs of the thermoelastic example">
 </p>

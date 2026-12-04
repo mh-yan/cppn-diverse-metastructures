@@ -203,15 +203,18 @@ if TASK not in ("homog", "thermo"):
 SYM_MODE = os.environ.get("SYM_MODE", "sym4").strip().lower()
 if SYM_MODE not in ("sym4", "sym_rotate"):
     raise ValueError(f"unknown sym mode: {SYM_MODE!r} (use sym4 or sym_rotate)")
-# mesher: template (original structured mesh + contour snapping, default) / mmg2d (level-set body-fitted remeshing, see geometry/mmg.py)
-MESHER = os.environ.get("MESHER", "template").strip().lower()
+# mesher: template (structured mesh + contour snapping) / mmg2d (level-set body-fitted remeshing, see geometry/mmg.py).
+# p4 (sym_rotate) uses mmg2d by default: its cell has no mirror lines, so template nodes on opposite edges do not
+# coincide, dolfin leaves them unpaired (the periodicity is lost), and slits narrower than the template grid are filled.
+MESHER = os.environ.get("MESHER", "mmg2d" if (TASK == "homog" and SYM_MODE == "sym_rotate") else "template").strip().lower()
 if MESHER not in ("template", "mmg2d"):
     raise ValueError(f"unknown MESHER: {MESHER!r} (use template or mmg2d)")
 # linear solver: template keeps the original cg; the mmg body-fitted mesh may contain flat elements with angles of a few degrees, where unpreconditioned CG does not converge, so the default is lu
 FEM_SOLVER = os.environ.get("FEM_SOLVER", "cg" if MESHER == "template" else "lu").strip().lower()
 # sampling resolution of mmg2d (background mesh 2*MESH_SHAPEX+1), decoupled from the 35x35 decoding used by the VAE/behavior descriptor;
 # verification: on a 35 background mmg cannot resolve thin hinges, 69 is close to converged and faster than template@69
-MESH_SHAPEX = int(os.environ.get("MESH_SHAPEX", 17 if TASK == "homog" else 100))
+# p4 samples at 69x69 by default (MESH_SHAPEX 34, thin hinges); p4mm keeps 35x35
+MESH_SHAPEX = int(os.environ.get("MESH_SHAPEX", (34 if SYM_MODE == "sym_rotate" else 17) if TASK == "homog" else 100))
 
 # Fourier features (thermo only): a CPPN with raw (x,y) inputs can only express low frequencies, and in tests it evolved only large bowl/U shapes;
 # with lifted inputs a network of the same size can express columns/trusses. Turning it off (THERMO_FOURIER=0) returns to the 2D raw coordinate inputs.
